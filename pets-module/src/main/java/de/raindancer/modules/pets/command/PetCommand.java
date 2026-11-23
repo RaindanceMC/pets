@@ -84,7 +84,6 @@ public final class PetCommand implements IPetCommand {
         }
         if (verb.equals("home") && args[1].equalsIgnoreCase("all")) {
             live.summoning().dismissAll(player.getUniqueId());
-            live.messages().send(player, "pets.all-home");
             return;
         }
         Optional<Pet> found = live.collection().find(player.getUniqueId(), args[1]);

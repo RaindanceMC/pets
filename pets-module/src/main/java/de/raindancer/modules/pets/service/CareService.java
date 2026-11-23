@@ -47,7 +47,6 @@ public final class CareService implements IPetService {
     public void call(Player player, Pet pet) {
         SummonService.Called called = summoning.call(player, pet);
         switch (called) {
-            case OUT -> messages.send(player, "pets.called", "name", pet.name());
             case ALREADY_OUT -> messages.send(player, "pets.already-out", "name", pet.name());
             case RESTING -> messages.send(player, "pets.resting", "name", pet.name(),
                     "seconds", Math.max(1, Duration.between(clock.instant(), pet.restingUntil()).toSeconds()));
@@ -67,7 +66,6 @@ public final class CareService implements IPetService {
             return;
         }
         summoning.dismiss(out.get());
-        messages.send(player, "pets.sent-home", "name", pet.name());
     }
 
     public void stay(Player player, Pet pet, boolean staying) {

@@ -2,7 +2,6 @@
 pets:
 
   # ---------------------------------------------------------------- calling and sending home
-  called: "<green><white><name></white> is out with you."
   already-out: "<yellow><white><name></white> is already out."
   resting: "<yellow><white><name></white> is still knocked out and can come back in <white><seconds>s</white>."
   too-many: "<yellow>You can have <white><count></white> pet(s) out at once. Send one home first."
@@ -11,8 +10,6 @@ pets:
   vanished: "<red>Your pets stay home while you are vanished."
   species-gone: "<red><white><name></white>'s species is not offered here any more."
   could-not-call: "<red><white><name></white> could not be called here."
-  sent-home: "<gray><white><name></white> went home."
-  all-home: "<gray>Every pet went home."
   not-out: "<yellow><white><name></white> is not out."
   staying: "<gray><white><name></white> waits here."
   following: "<gray><white><name></white> follows you again."
