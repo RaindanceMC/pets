@@ -2,7 +2,7 @@ package de.raindancer.modules.pets.service;
 
 import de.raindancer.modules.pets.model.Personality;
 import de.raindancer.modules.pets.model.Pet;
-import de.raindancer.modules.pets.model.Rarity;
+import de.raindancer.core.content.Rarity;
 import de.raindancer.modules.pets.model.Temperament;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.junit.jupiter.api.DisplayName;

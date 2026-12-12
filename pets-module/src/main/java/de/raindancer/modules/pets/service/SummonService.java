@@ -1,5 +1,7 @@
 package de.raindancer.modules.pets.service;
 
+import de.raindancer.modules.pets.model.RarityNames;
+
 import de.raindancer.core.ui.text.Gradients;
 import de.raindancer.core.ui.text.NameStyle;
 import de.raindancer.core.world.companion.Companion;
@@ -202,8 +204,8 @@ public final class SummonService implements IPetService {
     }
 
     /** Its name, painted as its owner chose — or in its rarity's gradient — its level, and whose it is. */
-    public static Component name(Pet pet, de.raindancer.modules.pets.model.Rarity rarity, String ownerName) {
-        Component name = Gradients.styled(pet.name(), rarity.styleFor(pet.style()))
+    public static Component name(Pet pet, de.raindancer.core.content.Rarity rarity, String ownerName) {
+        Component name = Gradients.styled(pet.name(), RarityNames.styleFor(rarity, pet.style()))
                 .append(Component.text(" Lv " + pet.level(), NamedTextColor.GRAY));
         return ownerName == null || ownerName.isEmpty() ? name
                 : name.append(Component.text(" (" + ownerName + ")", NamedTextColor.GRAY));

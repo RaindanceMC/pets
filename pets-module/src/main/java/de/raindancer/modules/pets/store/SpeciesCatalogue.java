@@ -1,7 +1,7 @@
 package de.raindancer.modules.pets.store;
 
 import de.raindancer.core.world.activity.ActivityKind;
-import de.raindancer.modules.pets.model.Rarity;
+import de.raindancer.core.content.Rarity;
 import de.raindancer.modules.pets.model.Role;
 import de.raindancer.modules.pets.model.Species;
 import de.raindancer.modules.pets.model.Unlock;

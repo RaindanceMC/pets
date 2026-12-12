@@ -2,7 +2,7 @@ package de.raindancer.modules.pets.screen;
 
 import de.raindancer.modules.pets.model.Levels;
 import de.raindancer.modules.pets.model.Pet;
-import de.raindancer.modules.pets.model.Rarity;
+import de.raindancer.core.content.Rarity;
 import de.raindancer.modules.pets.model.Species;
 import de.raindancer.modules.pets.model.Temperament;
 
@@ -16,7 +16,7 @@ final class PetLook {
     }
 
     static String rarity(Rarity rarity) {
-        return "<color:" + rarity.colour() + ">" + rarity.title();
+        return rarity.tag() + rarity.title();
     }
 
     static List<String> describe(Pet pet, Species species, Levels levels) {

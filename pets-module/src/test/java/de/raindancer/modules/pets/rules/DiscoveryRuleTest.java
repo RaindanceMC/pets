@@ -1,6 +1,6 @@
 package de.raindancer.modules.pets.rules;
 
-import de.raindancer.modules.pets.model.Rarity;
+import de.raindancer.core.content.Rarity;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

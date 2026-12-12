@@ -42,19 +42,19 @@ class SpeciesCatalogueTest {
         assertThat(all).anyMatch(species -> species.unlock().way() == Unlock.Way.EARN);
         assertThat(all).anyMatch(species -> species.unlock().way() == Unlock.Way.BUY);
         assertThat(all).filteredOn(species -> species.unlock().way() == Unlock.Way.BUY)
-                .allMatch(species -> species.rarity() == de.raindancer.modules.pets.model.Rarity.COMMON);
+                .allMatch(species -> species.rarity() == de.raindancer.core.content.Rarity.COMMON);
         assertThat(all).extracting(Species::id).doesNotHaveDuplicates();
         assertThat(all).allMatch(species -> species.size() <= Species.LARGEST && species.size() >= Species.SMALLEST);
         double parrot = all.stream().filter(s -> s.id().equals("parrot")).findFirst().orElseThrow().size();
         double wither = all.stream().filter(s -> s.id().equals("wither")).findFirst().orElseThrow().size();
         assertThat(parrot).isLessThan(wither);
-        EnumSet<de.raindancer.modules.pets.model.Rarity> rarities = EnumSet.noneOf(de.raindancer.modules.pets.model.Rarity.class);
+        EnumSet<de.raindancer.core.content.Rarity> rarities = EnumSet.noneOf(de.raindancer.core.content.Rarity.class);
         all.forEach(species -> rarities.add(species.rarity()));
-        assertThat(rarities).containsExactlyInAnyOrder(de.raindancer.modules.pets.model.Rarity.values());
+        assertThat(rarities).containsExactlyInAnyOrder(de.raindancer.core.content.Rarity.values());
         // the client will not shrink an ender dragon, so there is no dragon pet
         assertThat(all).extracting(Species::id).contains("wither", "warden").doesNotContain("ender_dragon");
         assertThat(all).filteredOn(Species::flies).hasSizeGreaterThanOrEqualTo(5);
-        assertThat(all).filteredOn(species -> species.rarity() == de.raindancer.modules.pets.model.Rarity.MYTHIC)
+        assertThat(all).filteredOn(species -> species.rarity() == de.raindancer.core.content.Rarity.MYTHIC)
                 .extracting(Species::id).contains("wither", "warden");
     }
 
@@ -114,11 +114,11 @@ class SpeciesCatalogueTest {
         List<Species> all = SpeciesCatalogue.read(shipped(), problem -> { });
         for (Species species : all) {
             Unlock.Way way = species.unlock().way();
-            if (species.rarity() == de.raindancer.modules.pets.model.Rarity.LEGENDARY
-                    || species.rarity() == de.raindancer.modules.pets.model.Rarity.MYTHIC) {
+            if (species.rarity() == de.raindancer.core.content.Rarity.LEGENDARY
+                    || species.rarity() == de.raindancer.core.content.Rarity.MYTHIC) {
                 assertThat(way).as(species.id()).isIn(Unlock.Way.DROP, Unlock.Way.SUPPORTER, Unlock.Way.PERMISSION);
             }
-            if (species.rarity() == de.raindancer.modules.pets.model.Rarity.MYTHIC && way == Unlock.Way.DROP) {
+            if (species.rarity() == de.raindancer.core.content.Rarity.MYTHIC && way == Unlock.Way.DROP) {
                 assertThat(species.unlock().activity()).as(species.id()).isEqualTo(ActivityKind.BOSS);
                 assertThat(species.unlock().chance()).as(species.id()).isLessThanOrEqualTo(0.05);
             }
@@ -135,8 +135,8 @@ class SpeciesCatalogueTest {
     void abilities() {
         List<Species> all = SpeciesCatalogue.read(shipped(), problem -> { });
         for (Species species : all) {
-            boolean top = species.rarity() == de.raindancer.modules.pets.model.Rarity.LEGENDARY
-                    || species.rarity() == de.raindancer.modules.pets.model.Rarity.MYTHIC;
+            boolean top = species.rarity() == de.raindancer.core.content.Rarity.LEGENDARY
+                    || species.rarity() == de.raindancer.core.content.Rarity.MYTHIC;
             if (top) {
                 assertThat(species.ability()).as(species.id()).isNotNull();
             } else {
@@ -145,7 +145,7 @@ class SpeciesCatalogueTest {
         }
         assertThat(all).filteredOn(s -> s.id().equals("blaze")).singleElement()
                 .satisfies(blaze -> {
-                    assertThat(blaze.rarity()).isEqualTo(de.raindancer.modules.pets.model.Rarity.LEGENDARY);
+                    assertThat(blaze.rarity()).isEqualTo(de.raindancer.core.content.Rarity.LEGENDARY);
                     assertThat(blaze.ability()).isEqualTo(de.raindancer.core.world.companion.CompanionAbility.FLAME_VOLLEY);
                 });
         assertThat(all).filteredOn(s -> s.id().equals("wither")).singleElement()
@@ -244,10 +244,10 @@ class SpeciesCatalogueTest {
         assertThat(problems.get(1)).contains("cat");
         assertThat(read.get(1).unlock().count()).isEqualTo(150);
         assertThat(read.get(1).unlock().what()).isEqualTo("ENDER_DRAGON");
-        assertThat(read.get(1).rarity()).isEqualTo(de.raindancer.modules.pets.model.Rarity.RARE);
+        assertThat(read.get(1).rarity()).isEqualTo(de.raindancer.core.content.Rarity.RARE);
         assertThat(read.get(1).flies()).isTrue();
         assertThat(read.get(1).size()).isEqualTo(0.5);
-        assertThat(read.get(0).rarity()).isEqualTo(de.raindancer.modules.pets.model.Rarity.COMMON);
+        assertThat(read.get(0).rarity()).isEqualTo(de.raindancer.core.content.Rarity.COMMON);
         assertThat(read.get(2).unlock().price()).isEqualTo("1.5k");
     }
 

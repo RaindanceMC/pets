@@ -37,7 +37,7 @@ class GuideTest {
         read.append(java.nio.file.Files.readString(Path.of("src/main/resources/rains-help/pets.yml")));
         String text = read.toString().toLowerCase(java.util.Locale.ROOT);
         for (de.raindancer.modules.pets.model.Species species : all) {
-            if (species.rarity() == de.raindancer.modules.pets.model.Rarity.COMMON) {
+            if (species.rarity() == de.raindancer.core.content.Rarity.COMMON) {
                 continue;
             }
             String name = species.title().toLowerCase(java.util.Locale.ROOT);

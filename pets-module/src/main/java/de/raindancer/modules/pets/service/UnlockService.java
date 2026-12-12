@@ -69,7 +69,7 @@ public final class UnlockService implements IPetService {
             return;
         }
         messages.send(player, "pets.dropped", "species", species.title(), "rarity", species.rarity().title());
-        if (species.rarity().ordinal() >= de.raindancer.modules.pets.model.Rarity.LEGENDARY.ordinal()) {
+        if (species.rarity().ordinal() >= de.raindancer.core.content.Rarity.LEGENDARY.ordinal()) {
             for (Player other : online.get()) {
                 if (!other.equals(player)) {
                     messages.send(other, "pets.dropped-for", "player", player.getName(),

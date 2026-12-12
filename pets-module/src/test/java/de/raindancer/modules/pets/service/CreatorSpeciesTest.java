@@ -37,7 +37,7 @@ class CreatorSpeciesTest {
     @BeforeEach
     void setUp(@TempDir Path folder) {
         List<Species> shipped = SpeciesCatalogue.read(PetModule.class.getResourceAsStream("pets.yml"), problem -> { });
-        thankYou = shipped.stream().filter(Species::supportersOnly).filter(each -> each.rarity() != de.raindancer.modules.pets.model.Rarity.COMMON)
+        thankYou = shipped.stream().filter(Species::supportersOnly).filter(each -> each.rarity() != de.raindancer.core.content.Rarity.COMMON)
                 .findFirst().orElseThrow();
         supporters = mock(Supporters.class);
         collection = new CollectionService(new PetStore(TestDatabases.open(folder.resolve("pets.db"), PetDatabase.SCHEMA)),

@@ -17,7 +17,7 @@ class UnlockRuleTest {
     private final UnlockRule rule = new UnlockRule();
 
     private static Species species(Unlock unlock) {
-        return new Species("fox", "Fox", "FOX", Role.FIGHTER, de.raindancer.modules.pets.model.Rarity.COMMON,
+        return new Species("fox", "Fox", "FOX", Role.FIGHTER, de.raindancer.core.content.Rarity.COMMON,
                 Material.SWEET_BERRIES, 16, 3, 1.2, 0.35, false, true, unlock, "Quick and sly.", "SNOWBALL");
     }
 

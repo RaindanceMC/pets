@@ -1,5 +1,7 @@
 package de.raindancer.modules.pets.model;
 
+import de.raindancer.core.content.Rarity;
+
 import org.bukkit.Material;
 
 /**

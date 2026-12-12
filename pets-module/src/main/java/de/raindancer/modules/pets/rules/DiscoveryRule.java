@@ -1,6 +1,6 @@
 package de.raindancer.modules.pets.rules;
 
-import de.raindancer.modules.pets.model.Rarity;
+import de.raindancer.core.content.Rarity;
 
 /** Whether a player knows a species exists: common ones always, rarer ones once seen out with somebody, owned or open to them. */
 public final class DiscoveryRule implements IPetRule {

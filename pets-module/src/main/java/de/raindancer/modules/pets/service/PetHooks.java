@@ -5,7 +5,7 @@ import de.raindancer.core.world.companion.Companion;
 import de.raindancer.core.world.companion.CompanionHooks;
 import de.raindancer.modules.pets.PetSettings;
 import de.raindancer.modules.pets.model.OutPet;
-import de.raindancer.modules.pets.model.Rarity;
+import de.raindancer.core.content.Rarity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;

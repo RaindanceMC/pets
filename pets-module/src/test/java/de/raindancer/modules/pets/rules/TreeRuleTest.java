@@ -1,7 +1,7 @@
 package de.raindancer.modules.pets.rules;
 
 import de.raindancer.core.ui.tree.SkillTree;
-import de.raindancer.modules.pets.model.Rarity;
+import de.raindancer.core.content.Rarity;
 import de.raindancer.modules.pets.model.Role;
 import de.raindancer.modules.pets.model.Species;
 import de.raindancer.modules.pets.model.Unlock;

@@ -97,7 +97,7 @@ public final class SpeciesMenu extends PaginatedMenu<Species> implements IPetScr
             case SUPPORTERS_ONLY -> lore.add("<light_purple>A Prime pet. See /prime");
             case RANK_ONLY -> lore.add("<gray>Given by a rank.");
         }
-        return Icons.of(species.icon(), "<color:" + species.rarity().colour() + ">" + species.title(), lore);
+        return Icons.of(species.icon(), species.rarity().tag() + species.title(), lore);
     }
 
     private static String earning(de.raindancer.modules.pets.model.Requirement unlock) {
